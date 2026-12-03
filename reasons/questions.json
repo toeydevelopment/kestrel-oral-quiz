@@ -1,0 +1,752 @@
+[
+ {
+  "id": "q01",
+  "topic": "Three decisions",
+  "stem": "The panel says: 'Walk us through your answer.' You have three decisions and about twenty minutes. What is the strongest opening?",
+  "choices": [
+   "Start with cost per million tokens, because the panel is commercial.",
+   "Walk the drawing in order, who calls what, and land each of the three answers with the one number that decides it.",
+   "Start with the load-test table, because that is where the evidence is.",
+   "Start with the list of assumptions and open questions, so nothing is oversold."
+  ],
+  "answer": 1,
+  "working": "The oral marks whether you can show your working on your own drawing, so the opening has to make the design legible before any number arrives. Cost first invites a cost argument before the panel knows what it is buying. Caveats first spends credibility before you have claimed anything.",
+  "say": "One platform, three decisions: who may act, what limits throughput, and what we buy. I will take them in that order.",
+  "source": "A short walk-through of your drawing (about 20 minutes if you rehearse it that way)."
+ },
+ {
+  "id": "q02",
+  "topic": "Three decisions",
+  "stem": "An MD interrupts: 'Three answers is too many. Which is the real decision?'",
+  "choices": [
+   "The buy: it commits the money and the date, and the other two exist so we do not pay for capacity we did not need.",
+   "All three matter equally, so take them in order.",
+   "Governance, because it is the reason the programme is allowed to run at all.",
+   "The bottleneck, because it is the technical core of the answer."
+  ],
+  "answer": 0,
+  "working": "The buy is the only one that spends money and sets the launch date, so it is the decision the room must actually take. Governance and the bottleneck are how you avoid buying the wrong amount. Saying all three matter equally hands the priority back to the panel.",
+  "say": "The buy. Governance and the bottleneck are how we avoid overpaying for it.",
+  "source": "Buy four AI servers, not three or five, for our existing air-cooled racks."
+ },
+ {
+  "id": "q03",
+  "topic": "Three decisions",
+  "stem": "The panel asks for the platform in one sentence. Which sentence?",
+  "choices": [
+   "Two agents, a Tool Gateway, a Policy Engine, an AI Gateway, an Inference Router, a Knowledge Service and an audit log.",
+   "A standard enterprise retrieval and agent stack with security built in.",
+   "It depends which business unit you mean, because the requirements differ.",
+   "The model only proposes; deterministic code decides every action with the user's own identity, and untrusted content taints the call."
+  ],
+  "answer": 3,
+  "working": "The one-sentence version has to carry the governance idea, because that is the claim the rest of the drawing defends. Reading the component list aloud gives an MD nothing to decide. 'It depends' sounds like the thinking is unfinished.",
+  "say": "The model proposes, deterministic code decides, with the user's own identity on every action.",
+  "source": "The model proposes, deterministic code decides."
+ },
+ {
+  "id": "q04",
+  "topic": "Three decisions",
+  "stem": "Panel: 'Why not instruct the model carefully and drop the gateways?'",
+  "choices": [
+   "Because gateways cost little to run compared with the risk.",
+   "Because the regulator will ask for it.",
+   "Because a check inside the thing being attacked is not a control; the decision has to sit in code the model cannot edit.",
+   "Because the model is not accurate enough yet."
+  ],
+  "answer": 2,
+  "working": "The hidden-credit case passes every attribute check, so the failure is not model accuracy; the failure is that the request came from the wrong place. A prompt instruction sits inside the attack surface and the next email can override it. Naming a regulator answers who asked, not why the design holds.",
+  "say": "Instructions change the odds. Code makes the decision, and the model cannot edit the code.",
+  "source": "The model only proposes."
+ },
+ {
+  "id": "q05",
+  "topic": "Three decisions",
+  "stem": "Panel: 'Fine-tune the model on your security policy. Then you do not need the approval step.'",
+  "choices": [
+   "Yes, provided the fine-tune runs on data that stays in Thailand.",
+   "The approval step is not a filter on bad text; it is where a person accepts a side effect, and only a structured staff action clears taint.",
+   "That could take months of data work before it helps.",
+   "We do not have enough labelled examples to fine-tune."
+  ],
+  "answer": 1,
+  "working": "Fine-tuning changes the probability of a bad proposal; it does not remove the need for someone to accept a side effect. Taint comes from the content in the context, not from the model's disposition. Cost and data volume are true but they argue about effort, not about why the control exists.",
+  "say": "A tuned model still proposes. A person still has to release the credit.",
+  "source": "Only a structured staff action clears taint."
+ },
+ {
+  "id": "q06",
+  "topic": "Three decisions",
+  "stem": "Panel: 'Every model call passes one AI Gateway. Is that not a single point of failure?'",
+  "choices": [
+   "The latency it adds is small compared with the model call itself.",
+   "It is not on the critical path, because agents can call models directly if it is down.",
+   "Every large platform has one, so this is normal practice.",
+   "It is multi-replica, it fails closed, and it is the one place where budget, routing and the external path are enforced."
+  ],
+  "answer": 3,
+  "working": "The honest answer names the failure behaviour rather than denying the concentration. A gateway that fails closed is a deliberate trade: you lose service instead of losing control. Saying agents can bypass it contradicts the drawing, and 'everyone does it' is not a defence.",
+  "say": "It is multi-replica and it fails closed. I would rather lose a minute than lose control.",
+  "source": "Fail closed; overload sheds or queues, never goes external."
+ },
+ {
+  "id": "q07",
+  "topic": "Three decisions",
+  "stem": "Panel: 'The agent wants to issue the credit. Who decides?'",
+  "choices": [
+   "The model, with a guardrail prompt that forbids credits from email.",
+   "The Policy Engine, because the amount is inside the cap.",
+   "The Tool Gateway holds the tainted call, and a named staff member approves it; billing then applies it once.",
+   "Nobody now; the case is logged and a person reviews it the next day."
+  ],
+  "answer": 2,
+  "working": "Authorisation alone would pass here, so the decision needs the provenance test and a human release. The hold happens before the side effect, which is why next-day review is the wrong control. A guardrail prompt is exactly what the attack was written to defeat.",
+  "say": "The gateway holds it and a staff member releases it. Nothing goes out on an email's word.",
+  "source": "Every tainted side-effecting or outbound call needs staff approval."
+ },
+ {
+  "id": "q08",
+  "topic": "Three decisions",
+  "stem": "You have five minutes and no slides. How do you frame the three answers?",
+  "choices": [
+   "Three risks: security, cost and capacity.",
+   "Three numbers: saturation, capacity with one node down, and capex.",
+   "Three decisions in order, who may act, what limits throughput, what we buy, each with the number that settles it.",
+   "Three vendor comparisons: Alpha, Beta, and my build."
+  ],
+  "answer": 2,
+  "working": "A senior room remembers decisions and the number behind each one; bare numbers have no owner and no action. Vendor comparison is procurement, not architecture. A risk list invites the panel to solve your problem for you.",
+  "say": "Three decisions. Who may act. What limits throughput. What we buy. One number each.",
+  "source": "Say whether the decision changes, and what you would do next."
+ },
+ {
+  "id": "q09",
+  "topic": "Benchmark reading",
+  "stem": "The vendor datasheet says about 9,500 output tokens per second per accelerator. What is your first move?",
+  "choices": [
+   "Reject it, because vendor numbers are marketing.",
+   "Name what makes it non-comparable first: decode only, prompts eight times shorter, sixty-four sequences, no latency target.",
+   "Accept it and apply a fifty percent discount for safety.",
+   "Convert it to about thirty requests per second and compare it with your measured rate."
+  ],
+  "answer": 1,
+  "working": "The number is real but measures a different workload, so converting it first puts a wrong figure in the room. Naming the comparability gaps is the architect's move and costs one sentence. Rejecting it outright or discounting it by a flat amount argues about the number instead of its meaning.",
+  "say": "That is decode only, prompts eight times shorter, and no latency target. Not our workload.",
+  "source": "Decode only (Exam). No prefill at all. Kestrel's work is 93% prefill (Derived)."
+ },
+ {
+  "id": "q10",
+  "topic": "Benchmark reading",
+  "stem": "The platform team proposes raising the sequence cap before adding servers. Your reply?",
+  "choices": [
+   "Test it at a much higher value first, then decide.",
+   "Reject it because memory is nearly full.",
+   "Raise it and add one node, so both levers are covered.",
+   "It is already tested: at one hundred and twenty-eight and at two hundred and fifty-six the runs are identical, because the cap never binds."
+  ],
+  "answer": 3,
+  "working": "The strongest reply is that the experiment exists and the result is null, which ends the discussion without spending anything. Proposing a bigger value repeats the same untested instinct. Memory is not the limit either, with a fifth of the pool in use.",
+  "say": "We already ran it. The two runs are identical, so the cap is not the problem.",
+  "source": "R3 and R4: identical, only max_num_seqs changed."
+ },
+ {
+  "id": "q11",
+  "topic": "Benchmark reading",
+  "stem": "Which measured rate do you use to size the cluster, and why?",
+  "choices": [
+   "The highest rate reached inside both latency targets with no queue, because that is the fastest one you can defend.",
+   "The vendor rate, adjusted downwards for safety.",
+   "The rate at which the queue first starts to grow.",
+   "The highest achieved rate, because it shows what the hardware can do."
+  ],
+  "answer": 0,
+  "working": "Sizing on saturation puts a number in the design that no customer would ever experience. The defensible rate is the highest one where achieved equals offered and both latency targets still hold. The point where the queue starts to grow is already past the target.",
+  "say": "I size on the highest rate that stayed inside both latency targets with no queue.",
+  "source": "R2 is the highest rate inside both targets."
+ },
+ {
+  "id": "q12",
+  "topic": "Benchmark reading",
+  "stem": "Panel: 'Accelerator utilisation is 99 percent. You are maxed out, so add hardware.'",
+  "choices": [
+   "It means we are memory-bound rather than compute-bound.",
+   "Utilisation shows kernel time, not work done: the same run read 97 percent at two requests a second and 99 percent here.",
+   "Yes, 99 percent leaves nothing spare, so add nodes.",
+   "That metric is unreliable because of the measurement window."
+  ],
+  "answer": 1,
+  "working": "Utilisation cannot separate a busy device from a productive one, so it cannot tell the panel what is limiting. The same metric barely moving across a much lower load is the evidence that ends the argument. Calling it memory-bound contradicts the measured cache use, and blaming the window is a technicality.",
+  "say": "That metric read 97 percent at two requests a second. It cannot tell you what is limiting.",
+  "source": "GPU utilisation is the share of time any kernel is running."
+ },
+ {
+  "id": "q13",
+  "topic": "Benchmark reading",
+  "stem": "Time to first token is 135 seconds. The panel says the model is too slow. Your correction?",
+  "choices": [
+   "It is the cache filling up under load.",
+   "That is queueing, not slow prefill: calls waited with free slots and free cache, and the figure depends on how long the test ran.",
+   "It is a bug in this release of the serving stack.",
+   "It is a prefill problem, so we need more accelerators."
+  ],
+  "answer": 1,
+  "working": "The evidence shows spare slots and spare memory while hundreds waited, so admission was blocked by the step budget and the compute behind it. Queue time also grows with the length of the test, which is why the figure is not a property of the model. Blaming the release or the cache contradicts the measured memory use.",
+  "say": "That is a queue, not a slow model. It grows with how long you run the test.",
+  "source": "TTFT of 135 seconds is queueing, not slow prefill."
+ },
+ {
+  "id": "q14",
+  "topic": "Benchmark reading",
+  "stem": "Panel: 'Your bigger step budget got more throughput. Why not ship it?'",
+  "choices": [
+   "Because it used more memory than before.",
+   "Because the gain is small compared with the risk, so it is not worth it.",
+   "Because the scheduler does not support it in production.",
+   "Because it breaks the latency target for everyone else: the step is long enough to stall decoders, and the target is fifty milliseconds."
+  ],
+  "answer": 3,
+  "working": "The extra throughput is real, but it is paid for by every decoding user during a long prefill step, and that breaks a stated target rather than a preference. Memory also rose, but memory was never the commitment. 'Not worth it' is a feeling; the target is the argument.",
+  "say": "It buys twelve percent and breaks the fifty millisecond target for everyone decoding.",
+  "source": "The steps that carry a big prefill chunk stall every decoding user."
+ },
+ {
+  "id": "q15",
+  "topic": "Benchmark reading",
+  "stem": "Prefix caching gives 8 percent instead of the 50 that should be possible. Your read?",
+  "choices": [
+   "Something inside the static block changes per request, likely a field near token 320, so make the block byte-identical and retest.",
+   "The replicas are cold, so send a warm-up request before each test.",
+   "The cache is being evicted because memory is full.",
+   "Caching is broken in this release, so wait for a fix."
+  ],
+  "answer": 0,
+  "working": "The hit rate matches a break at roughly token 320, which sits inside the block that should never change, so the template is the first suspect. That explanation also survives the memory evidence, which shows the cache nowhere near full. Eviction and cold replicas are the alternatives the same evidence argues against.",
+  "say": "Something near token 320 changes per request. Make the block byte-identical, then retest.",
+  "source": "the static block is byte-identical per workload and version"
+ },
+ {
+  "id": "q16",
+  "topic": "Benchmark reading",
+  "stem": "You estimate three point eight to five point four requests per second after the fix. The panel asks why the buy does not use it.",
+  "choices": [
+   "Because the higher end of the range is optimistic.",
+   "Because it is an estimate for an untested change, so sizing stays on the measured rate until a stepped test proves the new one.",
+   "Because customers will not notice the difference.",
+   "Because the vendor disagrees with it."
+  ],
+  "answer": 1,
+  "working": "The design has to be defendable on evidence that exists today, so an untested gain cannot carry a purchase. Naming the test that would promote the number shows the path without spending on it. Calling it optimistic or citing the vendor argues about the size of the gain instead of its status.",
+  "say": "It is an estimate for a change nobody has tested. The buy stays on the measured rate.",
+  "source": "Those are estimates for a change that has not been tested."
+ },
+ {
+  "id": "q17",
+  "topic": "Benchmark reading",
+  "stem": "An executive wants one dashboard metric to know whether the platform is healthy. What do you refuse to give them?",
+  "choices": [
+   "Queue depth.",
+   "Tail latency on the first token.",
+   "Accelerator utilisation, because it barely moved between a comfortable load and saturation.",
+   "Cache hit rate."
+  ],
+  "answer": 2,
+  "working": "A metric that stays flat while load changes cannot separate a healthy platform from a strained one. Queue depth and first-token latency both move with the thing the business feels. Cache hit rate is a tuning signal rather than a health signal, but at least it moves.",
+  "say": "Not utilisation. It reads 97 percent when we are comfortable and 99 when we are drowning.",
+  "source": "The number barely moves while load rises by 65% (2.0 to 3.3, Derived)."
+ },
+ {
+  "id": "q18",
+  "topic": "Benchmark reading",
+  "stem": "'Vendor Beta quotes three point three requests per second as tested, and your run also achieved three point three. Does that not validate their number?'",
+  "choices": [
+   "Same figure, different meaning: that is the rate where the queue is already 440 deep and the first token takes 135 seconds.",
+   "Yes, two sources agreeing is validation.",
+   "No, because their figure is rounded.",
+   "No, because their test used different hardware."
+  ],
+  "answer": 0,
+  "working": "The number is not wrong, it is a different kind of number: one is a ceiling at saturation, the other a claim about a sized cluster. Agreeing on the digits hides that neither is a rate inside targets. Rounding or hardware differences are smaller points that leave the real objection unsaid.",
+  "say": "Same digits, different meaning. At that rate the queue is already hundreds deep.",
+  "source": "3.3 requests/s per X1 at 99% GPU utilisation"
+ },
+ {
+  "id": "q19",
+  "topic": "Capex and opex",
+  "stem": "Panel: 'What does your option cost us?'",
+  "choices": [
+   "Forty-five million, because that is the option with the most capacity.",
+   "Less than the vendor options, and it pays back within the year.",
+   "Thirty-six million up front and about two million a year for power, with the per-token figure depending on utilisation.",
+   "One point one three baht per million tokens."
+  ],
+  "answer": 2,
+  "working": "The room needs the commitment it is being asked to make, which is capital plus a running cost. Leading with a per-token figure invites an argument about a derived number whose assumption is average load. Promising a payback invents a claim the evidence does not support.",
+  "say": "Thirty-six million up front, about two million a year in power. Per token depends on utilisation.",
+  "source": "Cost: THB 36M up front plus about THB 2M a year for power."
+ },
+ {
+  "id": "q20",
+  "topic": "Capex and opex",
+  "stem": "A vendor claims the lowest cost per token. How do you answer in the room?",
+  "choices": [
+   "A cheaper cluster that misses the launch month or the failure margin has no useful cost per token, and their basis is an untested rate.",
+   "Agree that cost per token is the right measure and negotiate on it.",
+   "Ask them to send the spreadsheet and review it offline.",
+   "Our figure is lower, so the claim is false."
+  ],
+  "answer": 0,
+  "working": "The claim is not a cost argument, it is a cost argument about a design that fails two commitments. Saying so keeps the discussion on the decision rather than on arithmetic. Deferring to a spreadsheet concedes the frame, and claiming a lower figure starts a fight you do not need.",
+  "say": "Cost per token on a design that misses the date is not a cost. Their rate is untested.",
+  "source": "A cheaper cluster that misses month 4 or N+1 has no useful cost per token."
+ },
+ {
+  "id": "q21",
+  "topic": "Capex and opex",
+  "stem": "'Is power a big part of the running cost?'",
+  "choices": [
+   "About a fifth of the yearly hardware cost, and utilisation moves cost per token far more than the tariff does.",
+   "Yes, which is why we should move to the liquid-cooled row for the lower overhead.",
+   "Yes, which is why we should buy fewer nodes.",
+   "No, so it does not change the decision."
+  ],
+  "answer": 0,
+  "working": "The size of the number matters less than its leverage, and the same hardware spread over fewer tokens costs more per token than a change in the tariff. Both 'yes' answers jump to a design change the running cost does not justify on its own. Dismissing it loses the chance to say what does drive cost.",
+  "say": "About a fifth of the yearly hardware cost. Utilisation moves cost per token far more than the tariff.",
+  "source": "Energy is about 22% of the yearly hardware cost here"
+ },
+ {
+  "id": "q22",
+  "topic": "Capex and opex",
+  "stem": "An executive asks what would most reduce cost per token next year.",
+  "choices": [
+   "Serving the model at a lower numerical precision.",
+   "Running the same hardware closer to its capacity for more hours, because the hardware cost is already committed.",
+   "Buying a smaller cluster.",
+   "A cheaper electricity contract."
+  ],
+  "answer": 1,
+  "working": "Most of the cost is capital that does not move with traffic, so the only lever that changes the ratio is how much work each node does. Cheaper power moves a fifth of the yearly cost at best. A smaller cluster risks the failure margin the decision was built on.",
+  "say": "Fill the boxes we already bought. That is the only lever that moves cost per token.",
+  "source": "Utilisation moves cost per token far more than the electricity price."
+ },
+ {
+  "id": "q23",
+  "topic": "Capex and opex",
+  "stem": "Panel: 'Give me the three-year cost.'",
+  "choices": [
+   "These are floors at busy-hour rate; average load and operations cost are not in the pack, so here is the range and what would tighten it.",
+   "I would rather not give a number I cannot defend.",
+   "Three times the yearly figure.",
+   "About one point one three per million tokens, held flat."
+  ],
+  "answer": 0,
+  "working": "A floor is honest and still useful, provided you name the two unknowns that would move it. Multiplying a floor by three compounds an assumption three times over. Refusing the number costs the room's confidence without buying any accuracy.",
+  "say": "Those are floors. Average load and operations cost are not in the pack, so treat them as a range.",
+  "source": "These are floors."
+ },
+ {
+  "id": "q24",
+  "topic": "Capex and opex",
+  "stem": "'Should we lease the hardware instead of buying it?'",
+  "choices": [
+   "Yes, if the lease is shorter than the depreciation period.",
+   "Leasing is always more expensive over four years.",
+   "That is a finance decision, not an architecture one.",
+   "I do not have lease terms; what I can settle is the shape, capital up front, a running cost, and a failure margin leasing does not remove."
+  ],
+  "answer": 3,
+  "working": "Saying what you can and cannot settle keeps the answer honest and still helps the decision. The constraints the design imposes, the date, the power and the failure margin, do not change with the financing. Dismissing it as finance, or claiming leasing always loses, tests a claim nobody asked you to make.",
+  "say": "I do not have lease terms. What I can settle is the shape and what it has to survive.",
+  "source": "THB 9M including networking, depreciated over 4 years"
+ },
+ {
+  "id": "q25",
+  "topic": "Trade-offs and the three tests",
+  "stem": "Panel: 'Why four servers? Three is cheaper, five has more capacity.'",
+  "choices": [
+   "Four is the only count that starts in month 4, fits the power we have, and survives one failure; three fails the failure test and five fails the power test.",
+   "Four is the middle option, so it balances cost and capacity.",
+   "Four is the smallest count that beats the vendor price per token.",
+   "Four is what the vendor quoted for the best value."
+  ],
+  "answer": 0,
+  "working": "Each alternative fails one named test, and that is stronger than any trade-off language. The middle of two numbers is not an argument. Vendor value and per-token price are the frames the three tests were built to replace.",
+  "say": "Four is the only number that meets the date, fits the power and survives one failure.",
+  "source": "Only this option meets the month-4 launch, fits our 50 kW limit (48 kW) and survives one server failure."
+ },
+ {
+  "id": "q26",
+  "topic": "Trade-offs and the three tests",
+  "stem": "'So both vendors are wrong?'",
+  "choices": [
+   "No: I take the cheaper proposal and wait for the liquid-cooled row.",
+   "No: I take the larger proposal and ask for a power exemption.",
+   "Yes, both are wrong, so we should re-tender.",
+   "No: I take the larger vendor's hardware cut to four nodes with local disks at the same price per node, which the exam allows."
+  ],
+  "answer": 3,
+  "working": "The buy is a modification of one proposal, not a rejection of procurement. Changing node count and storage is explicitly permitted and keeps the price per node, so it needs no new negotiation. Waiting for the liquid row breaks the date, and a power exemption is a request you cannot promise.",
+  "say": "No. I take the larger vendor's kit, cut to four nodes, with local disks at the same price per node.",
+  "source": "You may change a proposal's node count, layout or storage at the same price per node"
+ },
+ {
+  "id": "q27",
+  "topic": "Trade-offs and the three tests",
+  "stem": "Panel: 'You sized the power on full load. Why not the average draw?'",
+  "choices": [
+   "Because the pack gives the full-load figure and not the average.",
+   "Because the average is hard to measure.",
+   "Because breakers and cooling have to survive the peak, and the cap is IT power so the facility overhead does not apply to it.",
+   "Because being conservative is the right instinct with power."
+  ],
+  "answer": 2,
+  "working": "A power cap is checked at the worst moment, not the typical one, which is why average draw can trip it at busy hour. The second half of the answer matters too: the cap covers IT power, so the efficiency ratio belongs in the bill, not in the limit. 'Conservative' is a habit and does not explain the commitment.",
+  "say": "Breakers and cooling have to survive the peak. An average-sized limit trips at busy hour.",
+  "source": "breakers and cooling must survive peak"
+ },
+ {
+  "id": "q28",
+  "topic": "Trade-offs and the three tests",
+  "stem": "'If one server fails at next year's peak, what does the business see?'",
+  "choices": [
+   "We buy a fifth server to be safe.",
+   "At next year's peak we meet demand with no spare capacity, so batch pauses and HR is rate-limited first; at launch there is still headroom.",
+   "Nothing, because we have a spare server.",
+   "The platform degrades gracefully, and users may notice some slowness."
+  ],
+  "answer": 1,
+  "working": "The honest answer separates the launch year from the following one, because the margin disappears as demand grows. It also names who loses service, which is a decision the business can accept or reject. 'Degrades gracefully' hides that choice, and claiming a spare contradicts your own arithmetic.",
+  "say": "Next year, one failure leaves us exactly meeting demand. Batch pauses, then HR is limited.",
+  "source": "N+1 holds on measured data with zero margin at the year-1 busy hour."
+ },
+ {
+  "id": "q29",
+  "topic": "Trade-offs and the three tests",
+  "stem": "Panel: 'What would change your recommendation?'",
+  "choices": [
+   "If the data protection officer objects to the external model.",
+   "Nothing; the design is right.",
+   "Power for a fifth node, a validated rate below the measured one under bursts, or a business decision to accept degraded service and save on three.",
+   "A lower price from either vendor."
+  ],
+  "answer": 2,
+  "working": "Each item is a real input that would move the decision, which shows the recommendation is a judgement and not a position. A price cut does not change any of the three tests. A privacy objection changes the external path, not the node count.",
+  "say": "More power, a slower validated rate, or a business that accepts degraded service to save one node.",
+  "source": "1. Power for a fifth node confirmed: add it for failure margin."
+ },
+ {
+  "id": "q30",
+  "topic": "Trade-offs and the three tests",
+  "stem": "'Why disks in each server instead of the shared storage the other vendor offered?'",
+  "choices": [
+   "Because the shared option is obsolete.",
+   "Because shared storage was the reason their power was too high.",
+   "Because local disks are faster.",
+   "Because replicas reload in parallel and no shared box can take every replica down; the cost I accept is a distribution job and version pinning."
+  ],
+  "answer": 3,
+  "working": "The argument is about failure domains and recovery time, not raw speed, and you cannot quote a disk speed because it is not in the pack. Naming the cost you accept is what makes it a trade rather than a preference. Calling the alternative obsolete, or blaming it for power, confuses two separate problems.",
+  "say": "Each node reads its own disk, so replicas reload in parallel. No shared box takes them all down.",
+  "source": "Each node reads from its own disk, so replicas reload in parallel and no shared box can take every replica down."
+ },
+ {
+  "id": "q31",
+  "topic": "Trade-offs and the three tests",
+  "stem": "'Which test kills which proposal, in one line each?'",
+  "choices": [
+   "The cheaper one dies on the launch month as laid out, plus the failure margin; the larger one dies on the power cap.",
+   "The cheaper one dies on failure margin, the larger one dies on the storage choice.",
+   "Both die on the latency targets.",
+   "The cheaper one dies on cost, the larger one dies on failure margin."
+  ],
+  "answer": 0,
+  "working": "Naming the exact test for each proposal is more persuasive than a summary verdict, because the panel can check it against the drawing. The cheaper proposal fails twice: its cooling row arrives late and one failure halves it. The larger proposal's racks are individually fine; the total is not.",
+  "say": "The cheaper one misses month four and halves on failure. The larger one cannot be powered.",
+  "source": "The liquid row arrives in month 6."
+ },
+ {
+  "id": "q32",
+  "topic": "Security and governance",
+  "stem": "The email asks for a credit to the right account for an amount inside the cap. Authorisation passes. Why is that not the end of it?",
+  "choices": [
+   "Because the amount sits close to the limit.",
+   "Because every attribute is true and the attack chose them; the one question policy cannot answer from attributes is who asked for this.",
+   "Because the model may have misread the amount.",
+   "Because the customer could complain afterwards."
+  ],
+  "answer": 1,
+  "working": "The case is built to satisfy the checks, so any answer that looks for a wrong value misses the point. What separates a legitimate credit from an injected one is provenance, not permission. A complaint is a service concern and does not explain the control.",
+  "say": "Every check is true because the attacker picked valid values. Provenance is the missing test.",
+  "source": "The question the policy cannot answer from attributes is \"who asked for this?\"."
+ },
+ {
+  "id": "q33",
+  "topic": "Security and governance",
+  "stem": "Why hold the call for staff approval rather than block it outright?",
+  "choices": [
+   "Because auditors require a human in the loop.",
+   "Because blocking would lose revenue.",
+   "Because the action is legitimate in this workflow; taint says the request came from untrusted content, so a person releases it rather than the machine guessing.",
+   "Because the model cannot be trusted at all."
+  ],
+  "answer": 2,
+  "working": "The control is about origin, not about the action being bad, so a human release is the proportionate response. Saying the model cannot be trusted is too broad and would forbid the workflow entirely. Revenue and auditors are reasons to have a policy, not reasons this mechanism works.",
+  "say": "The action is allowed. The request came from an email, so a person releases it.",
+  "source": "Nothing is issued without staff approval."
+ },
+ {
+  "id": "q34",
+  "topic": "Security and governance",
+  "stem": "HR search returns nothing. The employee asks whether the document exists. What do they hear?",
+  "choices": [
+   "A neutral line that nothing they can access was found, because denied and not-found must look identical.",
+   "An error message, because the search failed.",
+   "That the document exists but they lack permission for it.",
+   "The exact reason, so they can appeal the decision."
+  ],
+  "answer": 0,
+  "working": "A different message would confirm the document exists, and for an HR document about a named person the existence is the leak. The reason code belongs in the audit log, where it helps the operator without telling the employee. Saying it exists is the leak itself.",
+  "say": "They get one neutral line. Denied and not-found have to look identical.",
+  "source": "Denied and not-found look identical."
+ },
+ {
+  "id": "q35",
+  "topic": "Security and governance",
+  "stem": "Panel: 'Why filter permissions inside the query instead of dropping results afterwards?'",
+  "choices": [
+   "Because the database supports metadata filters.",
+   "Because post-filtering leaks through ranking, counts and truncated results; if a chunk reached the model, assume it can reach the user.",
+   "Because it is faster.",
+   "Because the model might invent content."
+  ],
+  "answer": 1,
+  "working": "The leak in post-filtering is indirect: the shape of the results, not only their content, tells the user something. The second sentence is the rule that makes it a control rather than a precaution. Speed and database features are true but do not explain the security property.",
+  "say": "If a chunk reaches the model, assume it reaches the user. So the filter goes in the query.",
+  "source": "If a chunk reached the model, assume it can reach the user."
+ },
+ {
+  "id": "q36",
+  "topic": "Security and governance",
+  "stem": "One business unit insists on an external hosted model. What changes in the design?",
+  "choices": [
+   "We replicate the external model locally for that unit.",
+   "Nothing structural: a policy decision and a data protection record, with deny by default, one egress path and every call audited.",
+   "A second gateway for that unit, so it cannot affect the others.",
+   "We allow it, but only for non-customer data."
+  ],
+  "answer": 1,
+  "working": "The components for this path already exist, which is the point of putting the external route behind the gateway. The work is policy plus a record that covers destination and expiry, not new infrastructure. A second gateway fragments the one control you built.",
+  "say": "No new components. A policy decision, a protection record, and one audited way out.",
+  "source": "Policy and a DPO record change; the components already exist."
+ },
+ {
+  "id": "q37",
+  "topic": "Security and governance",
+  "stem": "The audit log is unavailable. What happens to a credit?",
+  "choices": [
+   "It does not happen, because a side effect without its record is not allowed.",
+   "It proceeds but the staff member is notified.",
+   "It proceeds, and the record is replayed when the log returns.",
+   "It proceeds if the amount is small."
+  ],
+  "answer": 0,
+  "working": "Making the record a precondition is what gives the log its value; a log you can skip is a diary. The cost of this choice is real availability, and you should say so before the panel does. Replaying or thresholding leaves a window with no evidence.",
+  "say": "No record, no credit. If the audit write fails, the action is blocked.",
+  "source": "Side effects blocked if audit write fails."
+ },
+ {
+  "id": "q38",
+  "topic": "Security and governance",
+  "stem": "'Your policy engine timed out. Why did the tool call fail rather than run?'",
+  "choices": [
+   "Because the panel expects it to fail.",
+   "Because the audit log needs the decision first.",
+   "Because timeouts are rare, so the cost is small.",
+   "Because an unanswered permission question is not a permission; it denies on error or timeout."
+  ],
+  "answer": 3,
+  "working": "Fail closed is a statement about what a missing answer means, and the room accepts it when you say it that way. Rarity is an argument about how often you pay, not about which way to fall. Needing a log entry is true but is a different control.",
+  "say": "A question we could not answer is not a yes. It denies.",
+  "source": "Deny on error or timeout."
+ },
+ {
+  "id": "q39",
+  "topic": "Security and governance",
+  "stem": "The external model goes down mid-afternoon. What does the platform do?",
+  "choices": [
+   "Falls back to the local model, which is why local capacity still covers that unit's traffic.",
+   "Serves a reduced-quality answer from cache.",
+   "Routes to a second external provider under the same rule.",
+   "Queues the requests until the external model returns."
+  ],
+  "answer": 0,
+  "working": "There is no automatic overflow outward, so the fallback has to exist inward, and that is a capacity commitment you must keep. A second provider is another residency decision, not a failover. Queueing a synchronous request turns into a timeout the user feels.",
+  "say": "It comes back to our own model. That is why we did not cut local capacity for them.",
+  "source": "No automatic overflow to external. If the external model is down, calls go to local Model M."
+ },
+ {
+  "id": "q40",
+  "topic": "GPU and platform",
+  "stem": "An MD asks why the workload is hard, in plain words. What do you say?",
+  "choices": [
+   "Because the model has twenty billion parameters.",
+   "Because most of the work is reading a long brief before answering, and reading is the expensive part here, not writing.",
+   "Because the roofline puts us on the compute side of the ridge point.",
+   "Because we run one accelerator per replica."
+  ],
+  "answer": 1,
+  "working": "The plain version of the finding is that the prompt dominates the request, so the cost sits in reading rather than writing. The jargon version is accurate and unusable in this room. Parameter count and replica layout are facts that do not answer why it is hard.",
+  "say": "Most of the work is reading a long brief. Reading is what costs us here, not writing.",
+  "source": "93% of every request is prompt. This workload is prefill-heavy before we read a single run."
+ },
+ {
+  "id": "q41",
+  "topic": "GPU and platform",
+  "stem": "'Why not just buy bigger accelerators instead of more of them?'",
+  "choices": [
+   "Because the model does not fit on one device.",
+   "Because the model already fits on one device, and the limit is how much prompt compute each device delivers, so capacity comes from counting devices, not enlarging one.",
+   "Because bigger devices cost more per unit of compute.",
+   "Because bigger devices are not available to us."
+  ],
+  "answer": 1,
+  "working": "The device is not short of memory, so a bigger one buys nothing the design needs. The constraint is throughput per device on a prompt-heavy workload. Price may well be true, but it argues about money rather than about why the answer is more rather than bigger.",
+  "say": "The model already fits on one device. What we lack is prompt compute, so we add devices.",
+  "source": "TP=1 works because 20 GB of weights fit in 192 GB on one X1"
+ },
+ {
+  "id": "q42",
+  "topic": "GPU and platform",
+  "stem": "'What does running one whole model per accelerator give you, beyond simplicity?'",
+  "choices": [
+   "It makes each request faster.",
+   "It removes the need for a router.",
+   "Each device is its own replica and its own small failure unit, so a failure costs one copy rather than a whole service.",
+   "It avoids driver problems."
+  ],
+  "answer": 2,
+  "working": "The benefit is blast radius: a lost device costs one replica out of many. It does not make an individual request faster, because there is no cross-device work to remove. Needing a router is unchanged, and the router is what makes many small replicas usable.",
+  "say": "Each accelerator is a replica and its own failure unit. A loss costs one copy, not the service.",
+  "source": "Each X1 is its own replica and its own small failure unit."
+ },
+ {
+  "id": "q43",
+  "topic": "GPU and platform",
+  "stem": "'Explain prefix caching to me in one line.'",
+  "choices": [
+   "It shortens the prompt by summarising it first.",
+   "It stores previous answers and returns them.",
+   "The fixed opening of every prompt is the same each time, so we compute it once and reuse it instead of paying for it on every request.",
+   "It keeps the model weights in memory."
+  ],
+  "answer": 2,
+  "working": "The saving comes from repeated identical leading tokens, which is why a single changing field inside that block destroys most of the benefit. Keeping weights in memory is a different feature and buys no throughput. Returning stored answers would be a correctness risk, not an optimisation.",
+  "say": "The same two thousand tokens open every prompt, so we compute them once and reuse them.",
+  "source": "The prefix is about 0.4 GB of KV: 2,000 x 196,608 = 0.39 GB"
+ },
+ {
+  "id": "q44",
+  "topic": "GPU and platform",
+  "stem": "'There are free slots and free memory. Why is anything queued?'",
+  "choices": [
+   "Because the network is saturated.",
+   "Because the cache is full.",
+   "Because the scheduler has a bug.",
+   "Because admission is stopped by the per-step token budget and the compute behind it, not by slots or cache."
+  ],
+  "answer": 3,
+  "working": "A deep queue sitting next to spare slots and spare memory points at the step budget, which is the only other limit in play. That diagnosis is what makes the fix about computing fewer prompt tokens rather than raising a cap. A bug claim without a reproduction is a story, and the hardware evidence contradicts the other two.",
+  "say": "The step budget is the limit, not the slots. So the fix is fewer prompt tokens per request.",
+  "source": "Something else stops admission: the per-step token budget and the compute behind it."
+ },
+ {
+  "id": "q45",
+  "topic": "Interview craft",
+  "stem": "Twelve minutes into the walk-through, an MD interrupts with a broad question. What do you do?",
+  "choices": [
+   "Say it is a good question and promise to cover it later.",
+   "Give the full technical answer, since an MD asked.",
+   "Finish the walk-through first, then answer the question in full.",
+   "Answer it in one line with the number that settles it, then ask whether to resume the tour."
+  ],
+  "answer": 3,
+  "working": "The interruption is the panel steering you to what it wants, so taking it is cheaper than finishing a tour they have stopped listening to. One line plus the deciding number keeps it short, and handing back the choice respects their time. Deferring sounds like evasion, and a full technical answer spends the room's patience.",
+  "say": "Short answer: four nodes, because of the power cap. Shall I go back to the drawing?",
+  "source": "A short walk-through of your drawing (about 20 minutes if you rehearse it that way)."
+ },
+ {
+  "id": "q46",
+  "topic": "Interview craft",
+  "stem": "Panel: 'What do you want from us?'",
+  "choices": [
+   "Feedback on the design.",
+   "More time to finish the load testing.",
+   "A decision on which vendor to choose.",
+   "Approval to buy four servers at thirty-six million, with the two conditions named."
+  ],
+  "answer": 3,
+  "working": "A senior room wants the ask stated as a decision, with a number and its conditions attached. Feedback turns a decision meeting into a review and leaves nothing to approve. More time, or a vendor choice, dodges the recommendation you have already made.",
+  "say": "Approve four servers at thirty-six million, and let us test the caching change before month four.",
+  "source": "Buy four AI servers, not three or five, for our existing air-cooled racks."
+ },
+ {
+  "id": "q47",
+  "topic": "Interview craft",
+  "stem": "An MD asks for a number you do not have. Best response?",
+  "choices": [
+   "Say it is your assumption and not the exam's, then name the test that would produce the real number.",
+   "Say you will follow up by email after the meeting.",
+   "Give a confident estimate so the answer sounds complete.",
+   "Explain the surrounding context until they move on."
+  ],
+  "answer": 0,
+  "working": "Labelling the number as yours keeps the panel's trust and shows you know the difference between evidence and choice. Naming the measurement makes it a plan rather than a gap. A confident invention is the one failure this room will remember, and a follow-up email leaves the question unanswered in the room.",
+  "say": "That is my assumption, not the exam's. The test that would settle it is a stepped load test.",
+  "source": "\"That number is my assumption, not the exam's. Here is how I would measure it.\""
+ },
+ {
+  "id": "q48",
+  "topic": "Interview craft",
+  "stem": "Three minutes into your second answer the panel says 'we have it'. How do you read that?",
+  "choices": [
+   "Ask what they would like to hear instead.",
+   "Keep going so they can see the working.",
+   "They have the decision, so give the one-sentence version and stop; detail is theirs to pull.",
+   "They are unhappy with the answer, so explain further."
+  ],
+  "answer": 2,
+  "working": "Stopping on request is a signal of control, and the panel can always ask for depth. Explaining further reads as not hearing them, and asking what they want sounds like you have no line of your own. Continuing spends the room's time on something they have already accepted.",
+  "say": "Then the short version: the cap never binds, and the first change is a fixed prefix.",
+  "source": "the panel marks whether you can show your working, name the evidence, say what you assumed"
+ },
+ {
+  "id": "q49",
+  "topic": "Interview craft",
+  "stem": "How do you introduce an assumption so it does not damage you later?",
+  "choices": [
+   "Keep it out of the main answer and put it in an appendix.",
+   "Avoid the word assumption and call it a design choice.",
+   "Mention it only if someone asks.",
+   "Label it before they ask: this one is mine, not the exam's, and here is how I would measure it."
+  ],
+  "answer": 3,
+  "working": "An assumption you own first cannot be used against you later; it becomes part of your method. Hiding it in an appendix, or waiting to be asked, hands the panel the discovery. Renaming it is the same concealment with more words.",
+  "say": "That figure is mine, not the exam's. Here is how I would measure it.",
+  "source": "Never say \"the exam says\" about them"
+ },
+ {
+  "id": "q50",
+  "topic": "Interview craft",
+  "stem": "An MD says 'walk me through the arithmetic'. What do they actually want?",
+  "choices": [
+   "A refusal, because there is no calculation in this room.",
+   "The full derivation, step by step, on the board.",
+   "The decision first, then the one number that carries it, because they are testing whether the number has a reason.",
+   "A rounded figure with no explanation, so you do not waste their time."
+  ],
+  "answer": 2,
+  "working": "A senior panel asks for arithmetic to see whether the design rests on a reason or on a spreadsheet. Leading with the decision and one carrying number answers the real question at their speed. A full derivation buries the decision, and refusing or rounding silently both look like you cannot defend it.",
+  "say": "The decision is four nodes. The number that carries it is forty-eight kilowatts at full load.",
+  "source": "Say whether the decision changes, and what you would do next."
+ }
+]
